@@ -1,5 +1,4 @@
 let froyo = {
-
 }
 const userInputString = prompt(
   "Please enter some froyo flavors separated by commas.",
@@ -12,9 +11,26 @@ function convertToStringArray(commaSeparatedStrings){
 }
 
 stringFlavors = convertToStringArray(userInputString);
-for(let i = 0; i <stringFlavors.length; i++){
-    console.log(stringFlavors[i]);
-    let currrentFlavor = stringFlavors[i];
-    froyo[currrentFlavor] = 1;
+function countFlavors(flavorCount){
+    for(let i = 0; i <stringFlavors.length; i++){
+        console.log(stringFlavors[i]);
+        let currrentFlavor = stringFlavors[i];
+        if(froyo[currrentFlavor]){
+            froyo[currrentFlavor]++;
+        }else{
+            froyo[currrentFlavor] = 1;
+        }
+    }
+    return froyo;
 }
+console.log(countFlavors(stringFlavors));
+
 console.log(Object.keys(froyo), Object.values(froyo));
+
+/* function countFlavors(froyo) {
+    console.log("Order Totals: ");
+    for(let key in froyo){
+        
+    
+    }
+} */
